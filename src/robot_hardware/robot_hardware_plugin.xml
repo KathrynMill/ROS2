@@ -1,0 +1,10 @@
+<library path="robot_hardware_interface">
+  <class name="robot_hardware/RobotHardwareInterface" 
+         type="robot_hardware::RobotHardwareInterface" 
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      ROS2 Control hardware interface for CAN-based robot motors
+    </description>
+  </class>
+</library>
+

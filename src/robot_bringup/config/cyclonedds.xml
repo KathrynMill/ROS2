@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Cyclone DDS 性能优化配置
+  目标：降低延迟、提高实时性
+-->
+<CycloneDDS xmlns="https://cdds.io/config" 
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Domain id="any">
+    <General>
+      <!-- 共享内存通信（零拷贝） -->
+      <SharedMemory>
+        <Enable>true</Enable>
+        <Size>64MB</Size>
+        <LogLevel>warning</LogLevel>
+      </SharedMemory>
+      
+      <!--只在本地通信 -->
+      <NetworkInterfaceAddress>lo</NetworkInterfaceAddress>
+      
+      <!-- 减少发现时间 -->
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    
+    <Internal>
+      <!-- 实时调度 -->
+      <Scheduling>
+        <Class>Realtime</Class>
+        <Priority>80</Priority>
+      </Scheduling>
+      
+      <!-- CPU亲和性（绑定到隔离核心） -->
+      <ProcessorAffinity>2,3</ProcessorAffinity>
+      
+      <!-- 内存池预分配 -->
+      <MaxSamplesPerInstance>1000</MaxSamplesPerInstance>
+      
+      <!-- 减少心跳开销 -->
+      <HeartbeatPeriod>
+        <min>100ms</min>
+        <max>1s</max>
+      </HeartbeatPeriod>
+      
+      <!-- 发现参数 -->
+      <Discovery>
+        <ParticipantIndex>auto</ParticipantIndex>
+        <MaxAutoParticipantIndex>10</MaxAutoParticipantIndex>
+      </Discovery>
+    </Internal>
+    
+    <!-- 针对实时控制话题的QoS优化 -->
+    <Tracing>
+      <Category>config</Category>
+      <OutputFile>cyclonedds.log</OutputFile>
+    </Tracing>
+  </Domain>
+</CycloneDDS>
+

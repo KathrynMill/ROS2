@@ -1,0 +1,62 @@
+Panels:
+  - Class: rviz_common/Displays
+  - Class: rviz_common/Selection
+  - Class: rviz_common/Tool Properties
+  - Class: rviz_common/Views
+  - Class: nav2_rviz_plugins/Navigation2
+
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: RobotModel
+      Description Topic: /robot_description
+      
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic: /scan
+      Size: 0.05
+      
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Local Costmap
+      Topic: /local_costmap/costmap
+      
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Global Costmap
+      Topic: /global_costmap/costmap
+      
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: Global Plan
+      Topic: /plan
+      
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: Local Plan
+      Topic: /local_plan
+      
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Name: Odometry
+      Topic: /odom
+
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: nav2_rviz_plugins/GoalTool
+
+  Global Options:
+    Fixed Frame: map
+    
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Distance: 10.0
+

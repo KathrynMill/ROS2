@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ros2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ros2_rk3588_robot
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=:1
+      - QT_X11_NO_MITSHM=1
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./:/workspace:rw
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
